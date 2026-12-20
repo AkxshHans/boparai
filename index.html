@@ -1,657 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Boparai Engineering Ltd | Design. Manufacture. Automate. South Wales</title>
-<meta name="description" content="Boparai Engineering Ltd, South Wales. Mechanical design, industrial 3D printing and rapid prototyping, industrial automation and bespoke machine building for customers across the UK.">
-<meta name="theme-color" content="#efebe6">
-<link rel="icon" href="assets/mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Poppins:wght@800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#efebe6; --paper2:#e3e0da; --stone:#d6d1c8; --ink:#141414; --mute:#6d6962;
-  --navy:#26125b; --navy-d:#170a3b; --red:#bb2e2e; --white:#fff;
-  --r:28px; --pad:clamp(20px,3.2vw,48px);
-  --disp:'Inter Tight','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --brand:'Poppins','Inter',sans-serif;
-  --ease:cubic-bezier(.2,.7,.1,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.045em;line-height:.94}
-.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
-.eyebrow{font:500 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:99px;font:500 15px var(--body);background:var(--ink);color:#fff;transition:.4s var(--ease);white-space:nowrap}
-.btn:hover{background:var(--red);transform:translateY(-2px)}
-.btn.red{background:var(--red)} .btn.red:hover{background:var(--navy)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.line:hover{background:var(--ink);color:#fff}
-.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)} .btn:hover svg{transform:translateX(4px)}
-.ulink{display:inline-block;font:500 17px var(--body);border-bottom:1.5px solid currentColor;padding-bottom:4px;transition:.3s}
-.ulink:hover{color:var(--red)}
-
-/* loader */
-.loader{position:fixed;inset:0;background:var(--navy);z-index:300;display:grid;place-items:center;transition:transform 1s var(--ease)}
-.loader.done{transform:translateY(-100%);pointer-events:none}
-.loader img{width:76px;animation:pulse 1.4s ease-in-out infinite}
-.loader b{position:absolute;bottom:var(--pad);left:var(--pad);font:500 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff9}
-@keyframes pulse{50%{opacity:.35;transform:scale(.94)}}
-
-/* cursor */
-.dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);z-index:250;pointer-events:none;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;mix-blend-mode:normal;opacity:0}
-.dot.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#bb2e2eaa}
-@media (hover:none),(max-width:900px){.dot{display:none}}
-
-/* nav */
-.nav{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding-inline:var(--pad);pointer-events:none;transition:transform .6s var(--ease)}
-.nav.hide{transform:translateY(-130%)}
-.nav-in{pointer-events:auto;width:100%;max-width:1400px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 22px;border-radius:99px;transition:background .5s,box-shadow .5s,backdrop-filter .5s}
-.nav.solid .nav-in{background:#efebe6d9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 #1414141a}
-.nav .logo img{height:36px;width:auto}
-.nav ul{list-style:none;display:flex;gap:6px}
-.nav ul a{display:block;padding:10px 16px;border-radius:99px;font:500 15px var(--body);transition:.3s}
-.nav ul a:hover{background:#1414140f}
-.nav .btn{height:46px;padding:0 22px;font-size:14px}
-.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--ink);position:relative}
-.burger i{position:absolute;left:14px;right:14px;height:1.6px;background:#fff;transition:.4s var(--ease)}
-.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:26px}
-.burger.on i:nth-child(1){top:23px;transform:rotate(45deg)}.burger.on i:nth-child(2){top:23px;transform:rotate(-45deg)}
-.menu{position:fixed;inset:0;background:var(--navy);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) var(--pad);clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .8s var(--ease);visibility:hidden}
-.menu.on{clip-path:circle(150% at calc(100% - 44px) 44px);visibility:visible}
-.menu a{font:600 clamp(40px,11vw,72px)/1.08 var(--disp);letter-spacing:-.045em;color:#fff;display:block;padding:4px 0}
-.menu a small{font:500 13px var(--body);color:#fff8;letter-spacing:.1em;margin-right:12px;vertical-align:top}
-.menu p{margin-top:28px;color:#fff9;font-size:14px}
-@media(max-width:960px){.nav ul,.nav .btn{display:none}.burger{display:block}.nav-in{padding:8px 8px 8px 18px}}
-
-/* hero */
-.hero{padding:clamp(120px,17vh,170px) 0 0;text-align:center;position:relative}
-.hero .eyebrow{justify-content:center;margin-bottom:28px}
-.hero h1{font-size:clamp(44px,8vw,132px);line-height:.9;max-width:16em;margin-inline:auto}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.hero h1 .ln>span{display:block}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero .sub{margin:34px auto 0;font:600 clamp(12px,1.1vw,14px)/1 var(--brand);letter-spacing:.32em;color:var(--navy);display:flex;gap:1.1em;justify-content:center;flex-wrap:wrap}
-.hero .sub i{font-style:normal;color:var(--red)}
-.hero .cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.hero-media{margin:clamp(40px,6vw,80px) var(--pad) 0;height:min(78vh,760px);min-height:340px;position:relative;overflow:hidden;border-radius:var(--r);background:#d9d9de}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;will-change:transform}
-.hero-media .tag{position:absolute;left:22px;bottom:22px;background:#ffffffd9;backdrop-filter:blur(10px);padding:10px 16px;border-radius:99px;font:500 13px var(--body);display:flex;gap:10px;align-items:center}
-.hero-media .tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.hero-media .scroll{position:absolute;right:22px;bottom:22px;width:84px;height:84px}
-.hero-media .scroll svg{width:100%;height:100%;animation:spin 14s linear infinite}
-.hero-media .scroll:after{content:"↓";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:640px){.hero-media .scroll{display:none}}
-
-/* marquee strip */
-.strip{padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
-.strip-track{display:flex;gap:20px;width:max-content;animation:mq 60s linear infinite}
-.strip:hover .strip-track{animation-play-state:paused}
-.strip figure{width:clamp(180px,17vw,260px);aspect-ratio:1;border-radius:6px;overflow:hidden;flex:none}
-.strip figure img{width:100%;height:100%;object-fit:cover}
-.strip figure:nth-child(4n+1){background:#b6a6d8}.strip figure:nth-child(4n+2){background:#e8bd8a}.strip figure:nth-child(4n+3){background:#8a9c68}.strip figure:nth-child(4n){background:#d9d093}
-@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}
-
-/* about */
-.about{padding:clamp(100px,16vw,220px) 0 clamp(70px,10vw,140px)}
-.about .grid{display:grid;grid-template-columns:1fr 3fr;gap:var(--pad)}
-.about .big{font:500 clamp(28px,3.9vw,64px)/1.08 var(--disp);letter-spacing:-.035em}
-.about .big .w{opacity:.14;transition:opacity .2s}
-.about .more{margin-top:44px;display:flex;gap:36px;align-items:center;flex-wrap:wrap}
-@media(max-width:800px){.about .grid{grid-template-columns:1fr;gap:28px}}
-
-/* 360 */
-.view{background:var(--navy);color:#fff;position:relative}
-.view-pin{min-height:100vh;height:100svh;display:flex;flex-direction:column;padding:clamp(86px,12vh,120px) var(--pad) clamp(18px,3vh,36px);gap:clamp(14px,2.4vh,26px);overflow:hidden}
-.view-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
-.view h2{font-size:clamp(36px,5.6vw,92px)}
-.view h2 em{font-style:normal;color:#ff6b6b}
-.view .eyebrow{color:#fff9;margin-bottom:16px}
-.view-top p{max-width:340px;color:#ffffffb3;font-size:15px}
-.stage{flex:1;min-height:0;position:relative;background:#fff;border-radius:var(--r);overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .floor{position:absolute;left:50%;bottom:10.5%;width:70%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,#14141428,#14141400);filter:blur(6px)}
-.stage .grid-bg{position:absolute;inset:0;background:linear-gradient(#ebe8f0 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#ebe8f0 1px,transparent 1px) 0 0/56px 100%;mask:radial-gradient(70% 70% at 50% 55%,#000,transparent);-webkit-mask:radial-gradient(70% 70% at 50% 55%,#000,transparent);opacity:.8}
-.deg{position:absolute;left:clamp(16px,2.4vw,34px);top:clamp(12px,2vw,26px);color:var(--navy)}
-.deg b{font:600 clamp(48px,7vw,110px)/.85 var(--disp);letter-spacing:-.05em;display:block;font-variant-numeric:tabular-nums}
-.deg small{font:500 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.vlabel{position:absolute;right:clamp(16px,2.4vw,34px);top:clamp(14px,2vw,28px);background:var(--navy);color:#fff;padding:9px 16px;border-radius:99px;font:500 13px var(--body)}
-.ring{position:absolute;right:clamp(16px,2.4vw,34px);bottom:clamp(14px,2vw,28px);width:64px;height:64px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:3}
-.ring .t{stroke:#26125b22}.ring .p{stroke:var(--red);stroke-linecap:round}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:var(--navy)}
-.view-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff9;font-size:13px}
-.ticks{display:flex;gap:8px;align-items:center}
-.ticks i{width:34px;height:3px;border-radius:3px;background:#ffffff30;transition:.4s}
-.ticks i.on{background:#fff;width:54px}
-@media(max-width:700px){.stage{flex:none;aspect-ratio:1.3;margin:auto 0}.view-pin{justify-content:center}.hero .sub{letter-spacing:.16em;font-size:11px}.view-top p{display:none}.view-pin{padding-top:86px}.stage .grid-bg{background-size:100% 40px,40px 100%}.ring{width:48px;height:48px}.view-bot span:last-child{display:none}.ticks i{width:20px}.ticks i.on{width:34px}}
-
-/* services */
-.svc{padding:clamp(90px,12vw,170px) 0 clamp(60px,8vw,110px)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(36px,6vw,80px);flex-wrap:wrap}
-.sec-head h2{font-size:clamp(40px,6.4vw,104px);max-width:9em}
-.sec-head h2 em{font-style:normal;color:var(--red)}
-.sec-head p{max-width:340px;color:var(--mute);font-size:16px}
-.svc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3vw,48px);align-items:start}
-.svc-list{display:flex;flex-direction:column;gap:20px}
-.card{border-radius:var(--r);padding:clamp(24px,2.8vw,40px);background:var(--paper2);transition:background .6s var(--ease),color .6s,transform .6s var(--ease);position:relative;min-height:min(60vh,500px);display:flex;flex-direction:column}
-.card.on{background:var(--navy);color:#fff}
-.card .num{display:flex;align-items:center;gap:14px;font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
-.card .num b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:0;transition:.5s}
-.card.on .num b{background:var(--red)}
-.card h3{font-size:clamp(30px,3.6vw,56px);margin:clamp(30px,5vw,70px) 0 16px;line-height:.98}
-.card p{max-width:30em;opacity:.78}
-.card ul{list-style:none;margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:8px}
-.card li{padding:8px 15px;border-radius:99px;font-size:14px;box-shadow:inset 0 0 0 1px #14141426;transition:.5s}
-.card.on li{box-shadow:inset 0 0 0 1px #ffffff40}
-.card .pic{display:none;margin:22px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:16/10}
-.card .pic img{width:100%;height:100%;object-fit:cover}
-.svc-stage{position:sticky;top:12vh;height:min(76vh,720px);border-radius:var(--r);overflow:hidden;background:#cfd0d6}
-.svc-stage figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
-.svc-stage figure.on{clip-path:inset(0 0 0 0)}
-.svc-stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
-.svc-stage figure.on img{transform:scale(1)}
-.svc-stage .cap{position:absolute;left:20px;bottom:20px;background:#ffffffe0;border-radius:99px;padding:9px 16px;font:500 13px var(--body);z-index:3}
-.cnc{margin-top:20px;border-radius:var(--r);background:var(--paper2);display:grid;grid-template-columns:220px 1fr auto;gap:28px;align-items:center;padding:14px 32px 14px 14px}
-.cnc img{border-radius:18px;aspect-ratio:16/10;object-fit:cover;width:100%}
-.cnc h3{font-size:clamp(24px,2.4vw,36px);margin-bottom:8px}
-.cnc p{color:var(--mute);font-size:15px;max-width:42em}
-.cnc small{font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
-@media(max-width:960px){.svc-grid{grid-template-columns:1fr}.svc-stage{display:none}.card{min-height:0}.card .pic{display:block}.card h3{margin-top:30px}.cnc{grid-template-columns:1fr;padding:14px 14px 26px;gap:18px}.cnc>div,.cnc>a{margin-inline:12px}}
-
-/* work */
-.work{background:var(--ink);color:#fff;overflow:hidden}
-.work-pin{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
-.work .sec-head{margin-bottom:clamp(20px,4vh,44px)}
-.work .sec-head p{color:#ffffff99}
-.work .sec-head h2{font-size:clamp(38px,5.4vw,88px)}
-.work-track{display:flex;gap:clamp(14px,1.6vw,24px);padding-inline:var(--pad);width:max-content;will-change:transform}
-.work figure{width:clamp(290px,34vw,560px);flex:none}
-.work figure div{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#222}
-.work figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.work figure:hover img{transform:scale(1.06)}
-.work figcaption{display:flex;justify-content:space-between;padding-top:14px;font:500 15px var(--body)}
-.work figcaption span{color:#ffffff80}
-@media(max-width:960px){.work-pin{height:auto;padding:90px 0}.work-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.work-track::-webkit-scrollbar{display:none}.work figure{width:78vw;scroll-snap-align:center}}
-
-/* process */
-.proc{padding:clamp(90px,12vw,170px) 0}
-.proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);align-items:start}
-.steps{display:flex;flex-direction:column;gap:18px}
-.step{background:#f4f1ec;border-radius:var(--r);padding:clamp(24px,2.6vw,38px);display:grid;grid-template-columns:46px 1fr;gap:6px 20px;transition:.5s var(--ease)}
-.step b{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 18px var(--disp)}
-.step h3{font-size:clamp(26px,2.6vw,38px);line-height:1;padding-top:6px}
-.step p{color:var(--mute);max-width:30em}
-.proc-pic{position:sticky;top:12vh;border-radius:var(--r);overflow:hidden;height:min(76vh,700px)}
-.proc-pic img{width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.proc-grid{grid-template-columns:1fr}.proc-pic{position:relative;top:0;height:300px;order:-1}}
-
-/* slogan */
-.slogan{background:var(--navy);color:#fff;overflow:hidden;padding:clamp(60px,9vw,130px) 0}
-.slogan-track{display:flex;width:max-content;animation:mq 40s linear infinite;font:800 clamp(44px,9vw,150px)/1 var(--brand);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
-.slogan-track span{padding-right:.5em}
-.slogan-track span:nth-child(even){color:transparent;-webkit-text-stroke:2px #fff}
-.slogan-track b{color:var(--red);font-weight:800}
-
-/* contact */
-.contact{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,130px)}
-.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px)}
-.contact h2{font-size:clamp(44px,7.4vw,124px)}
-.contact h2 em{font-style:normal;color:var(--red)}
-.contact .mail{display:inline-block;margin-top:38px;font:600 clamp(18px,2vw,30px) var(--disp);letter-spacing:-.02em;border-bottom:2px solid var(--red);padding-bottom:6px}
-.contact .loc{margin-top:22px;color:var(--mute)}
-form{display:flex;flex-direction:column;gap:14px}
-.f{position:relative}
-.f label{position:absolute;left:22px;top:19px;font-size:15px;color:var(--mute);pointer-events:none;transition:.3s var(--ease);transform-origin:left}
-.f input,.f textarea,.f select{width:100%;border:0;background:#f4f1ec;border-radius:20px;padding:30px 22px 12px;font:500 16px var(--body);color:var(--ink);outline:2px solid transparent;transition:outline-color .3s;appearance:none;-webkit-appearance:none;border-radius:20px}
-.f textarea{min-height:140px;resize:vertical}
-.f input:focus,.f textarea:focus,.f select:focus{outline-color:var(--navy)}
-.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label,.f.sel label{transform:translateY(-12px) scale(.78)}
-.f.sel:after{content:"";position:absolute;right:24px;top:28px;width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);pointer-events:none}
-form .btn{align-self:flex-start;height:58px;padding:0 34px;margin-top:6px}
-.ok{display:none;padding:18px 22px;border-radius:20px;background:#e2f0dc;font-size:15px}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
-
-/* footer */
-footer{background:var(--ink);color:#fff;padding:clamp(60px,7vw,100px) 0 28px}
-.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid #ffffff1f}
-.foot-top img{height:52px;width:auto}
-.foot-top p{margin-top:20px;font:600 12px var(--brand);letter-spacing:.3em;color:#ffffffb0}
-.foot-nav{display:flex;gap:clamp(30px,6vw,90px);flex-wrap:wrap}
-.foot-nav div{display:flex;flex-direction:column;gap:10px;font-size:15px}
-.foot-nav small{font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#ffffff70;margin-bottom:6px}
-.foot-nav a,.foot-nav button{color:#fffc;text-align:left;transition:.3s}.foot-nav a:hover,.foot-nav button:hover{color:#fff}
-.foot-bot{padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#ffffff80;line-height:1.7}
-.foot-bot a{color:#ffffffcc;border-bottom:1px solid #ffffff44}
-
-/* cookie + modal */
-.cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 20px 60px #14141433;z-index:200;transform:translateY(150%);transition:transform .9s var(--ease)}
-.cookie.show{transform:none}
-.cookie h4{font:600 19px var(--disp);letter-spacing:-.02em;margin-bottom:6px}
-.cookie p{font-size:14px;color:var(--mute);margin-bottom:16px}
-.cookie p a{border-bottom:1px solid;color:var(--ink)}
-.cookie div{display:flex;gap:8px;flex-wrap:wrap}
-.cookie .btn{height:42px;padding:0 20px;font-size:14px}
-.modal{position:fixed;inset:0;background:#14141499;z-index:260;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.4s}
-.modal.on{opacity:1;visibility:visible}
-.modal-box{background:var(--paper);max-width:720px;width:100%;max-height:86vh;overflow:auto;border-radius:var(--r);padding:clamp(24px,4vw,48px);position:relative}
-.modal h2{font-size:clamp(32px,4vw,52px);margin-bottom:20px}
-.modal h4{font:600 18px var(--disp);margin:22px 0 6px;letter-spacing:-.02em}
-.modal p,.modal li{font-size:15px;color:#3a3833;margin-bottom:8px}
-.modal ul{padding-left:20px}
-.x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boparai Engineering — Design · Manufacture · Automate</title>
+<meta name="claude:search" content="Scroll-driven website for an engineering company: a rotating 3D model of an automated assembly machine, services, work gallery, process and contact. White and black with red and navy accents. Similar to an Awwwards-style product showcase or machine builder portfolio.">
+<meta name="description" content="Boparai Engineering Ltd — mechanical design &amp; engineering, industrial 3D printing &amp; rapid prototyping, and industrial automation &amp; bespoke machine building. South Wales, serving customers across the UK.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Boparai Engineering — Design · Manufacture · Automate">
+<meta property="og:description" content="Built to solve. Engineered to perform. Mechanical design, 3D printing and bespoke automation from South Wales.">
+<meta property="og:image" content="assets/assembly-render.jpg">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/machine.wasm" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","lenis":"./vendor/lenis.mjs"}}
+</script>
 </head>
-<body>
+<body class="is-loading">
 
-<div class="loader" id="loader"><img src="assets/mark-white.png" alt=""><b id="lp">Loading 0%</b></div>
-<div class="dot" id="dot"></div>
+<!-- PRELOADER -->
+<div id="preloader" aria-live="polite">
+  <div class="pre-top">
+    <img src="assets/logo.png" alt="Boparai Engineering" width="220" height="67">
+    <p class="label">Loading 3D assembly</p>
+  </div>
+  <div class="pre-bottom">
+    <p class="label">Design — Manufacture — Automate</p>
+    <p class="pre-count display"><span id="preCount">000</span><i>%</i></p>
+  </div>
+  <div class="pre-line"><i id="preLine"></i></div>
+</div>
 
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+
+<!-- NAV -->
 <header class="nav" id="nav">
-  <div class="nav-in">
-    <a href="#top" class="logo" aria-label="Boparai Engineering home"><img src="assets/logo.png" alt="Boparai Engineering"></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#view">360° view</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-    </ul>
-    <a href="#contact" class="btn red">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  <a class="nav-logo" href="#top" aria-label="Boparai Engineering — home"><img src="assets/logo.png" alt="Boparai Engineering" width="132" height="40"></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about" class="nl" data-sec="about"><span>About</span></a>
+    <a href="#view" class="nl" data-sec="view"><span>360° view</span></a>
+    <a href="#services" class="nl" data-sec="services"><span>Services</span></a>
+    <a href="#work" class="nl" data-sec="work"><span>Work</span></a>
+    <a href="#process" class="nl" data-sec="process"><span>Process</span></a>
+  </nav>
+  <div class="nav-cta">
+    <a href="#contact" class="tlink nav-demo" data-tab="demo">Request a demo <i class="arr">↗</i></a>
+    <a href="#contact" class="btn" data-tab="quote"><span>Get quote</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Mobile menu">
-  <a href="#about"><small>01</small>About</a>
-  <a href="#view"><small>02</small>360° view</a>
-  <a href="#services"><small>03</small>Services</a>
-  <a href="#work"><small>04</small>Work</a>
-  <a href="#contact"><small>05</small>Get a quote</a>
-  <p>Enquiries@BoparaiEngineering.co.uk<br>South Wales, UK · Serving customers across the UK</p>
-</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#about" class="mi"><em>01</em><span>About</span></a>
+    <a href="#view" class="mi"><em>02</em><span>360° view</span></a>
+    <a href="#services" class="mi"><em>03</em><span>Services</span></a>
+    <a href="#work" class="mi"><em>04</em><span>Work</span></a>
+    <a href="#process" class="mi"><em>05</em><span>Process</span></a>
+  </nav>
+  <div class="menu-cta">
+    <a href="#contact" class="btn btn-lg" data-tab="quote"><span>Get quote</span></a>
+    <a href="#contact" class="tlink" data-tab="demo">Request a demo <i class="arr">↗</i></a>
+  </div>
+  <p class="label menu-foot">South Wales, UK · Enquiries@BoparaiEngineering.co.uk</p>
+</div>
 
 <main id="top">
 
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">South Wales · Serving customers across the UK</div>
-    <h1 id="h1"><span class="ln"><span>Built to solve.</span></span><span class="ln"><span>Engineered to <em>perform.</em></span></span></h1>
-    <div class="sub" id="sub"><span>Design</span><i>–</i><span>Manufacture</span><i>–</i><span>Automate</span></div>
-    <div class="cta" id="cta">
-      <a href="#contact" class="btn red">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#services" class="btn line">Our services</a>
-    </div>
+<!-- ============ JOURNEY: hero → about → 360° ============ -->
+<section id="journey" class="journey">
+  <div class="anchors" aria-hidden="true">
+    <span id="about" class="anchor" style="--p:.135"></span>
+    <span id="view" class="anchor" style="--p:.31"></span>
   </div>
-  <div class="hero-media" id="heroMedia">
-    <img src="assets/hero-angle.jpg" alt="Automated assembly cell with conveyor, enclosure and pick head" fetchpriority="high">
-    <div class="tag">Automated assembly cell</div>
-    <div class="scroll"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><circle cx="50" cy="50" r="49" fill="#bb2e2e"/><text font-family="Poppins,sans-serif" font-weight="800" font-size="9.4" letter-spacing="3" fill="#fff"><textPath href="#c">SCROLL · EXPLORE · SCROLL · EXPLORE ·</textPath></text></svg></div>
-  </div>
-</section>
 
-<section class="strip" aria-label="Selected components">
-  <div class="strip-track">
-    <figure><img src="assets/cradle.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/vacuum.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/clamp.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/bayonet.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/gearbox.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/hero-front.jpg" alt="" loading="lazy" style="object-position:55% 50%"></figure>
-    <figure><img src="assets/cradle.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/vacuum.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/clamp.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/bayonet.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/gearbox.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="assets/hero-front.jpg" alt="" loading="lazy" style="object-position:55% 50%"></figure>
-  </div>
-</section>
+  <div class="stage" id="stage">
+    <img class="gl-fallback" src="assets/hero-render.jpg" alt="Boparai Engineering automated conveyor assembly system" decoding="async">
 
-<section class="about" id="about">
-  <div class="wrap grid">
-    <div class="eyebrow">About us</div>
-    <div>
-      <p class="big" id="big">We are a South Wales engineering company that designs, builds and automates. From a first CAD model to a finished machine on your shop floor, we solve the problem in front of you and engineer the answer to perform.</p>
-      <div class="more"><a href="#services" class="ulink">What we do</a><a href="#contact" class="ulink">Talk to us</a></div>
-    </div>
-  </div>
-</section>
+    <h1 class="wordmark" id="wordmark" aria-label="Boparai Engineering"><span aria-hidden="true">BOPARAI</span></h1>
 
-<!-- 360 -->
-<section class="view" id="view">
-  <div class="view-pin" id="viewPin">
-    <div class="view-top">
-      <div>
-        <div class="eyebrow">Bespoke machine building</div>
-        <h2>Every angle,<br><em>engineered.</em></h2>
+    <canvas id="gl" aria-label="Interactive 3D model of a Boparai Engineering automated assembly machine, rotating as you scroll" role="img"></canvas>
+
+    <!-- 3D callouts -->
+    <div class="pins" id="pins">
+      <div class="pin" data-a=".335" data-b=".43" data-side="r" data-pos="0.9,1.5,1.1">
+        <i class="pin-dot"></i><span class="pin-line"></span>
+        <div class="note"><div class="note-h"><b>Operator HMI</b><i></i></div><p>Touch-screen control station on an articulated arm, swung into the operator’s reach.</p></div>
       </div>
-      <p>Scroll to rotate our automated assembly cell through a full 360°.</p>
-    </div>
-    <div class="stage" id="stage">
-      <div class="grid-bg"></div>
-      <div class="floor" id="floor"></div>
-      <canvas id="cv" aria-label="Rotating 360 degree view of an automated assembly machine" role="img"></canvas>
-      <div class="deg"><b id="degN">000°</b><small>Rotation</small></div>
-      <div class="vlabel" id="vlab">Front view</div>
-      <div class="ring"><svg viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="29"/><circle class="p" id="ringP" cx="32" cy="32" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/></svg><span>↻</span></div>
-    </div>
-    <div class="view-bot"><span>Automated assembly and material handling cell</span><div class="ticks" id="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>360° · scroll to rotate</span></div>
-  </div>
-</section>
-
-<section class="svc" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow" style="margin-bottom:20px">What we do</div><h2>Three ways we <em>solve.</em></h2></div>
-      <p>From design through to production machinery, one team under one roof.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc-list" id="svcList">
-        <article class="card on" data-i="0">
-          <div class="num"><b>1</b>Service one</div>
-          <h3>Mechanical Design &amp; Engineering</h3>
-          <p>Clear, buildable design for machines, equipment and tooling, ready for the shop floor.</p>
-          <ul><li>3D CAD design</li><li>Mechanical assemblies</li><li>Bespoke machine design</li><li>Manufacturing drawings</li><li>Design for manufacture</li><li>Reverse engineering</li><li>Jigs, fixtures &amp; tooling</li></ul>
-          <div class="pic"><img src="assets/clamp.jpg" alt="Adjustable clamp assembly" loading="lazy"></div>
-        </article>
-        <article class="card" data-i="1">
-          <div class="num"><b>2</b>Service two</div>
-          <h3>Industrial 3D Printing &amp; Rapid Prototyping</h3>
-          <p>Functional parts in engineering materials, from the first prototype to small production runs.</p>
-          <ul><li>Functional prototypes</li><li>Custom engineering components</li><li>Small-batch printed parts</li><li>Jigs &amp; fixtures</li><li>Product development</li><li>Design-to-print</li></ul>
-          <div class="pic"><img src="assets/cradle.jpg" alt="Printed cradle with brass inserts" loading="lazy"></div>
-        </article>
-        <article class="card" data-i="2">
-          <div class="num"><b>3</b>Service three</div>
-          <h3>Industrial Automation &amp; Bespoke Machine Building</h3>
-          <p>Automated cells and special-purpose machines that move, assemble and handle parts reliably.</p>
-          <ul><li>Automated assembly</li><li>Machine tending</li><li>Material handling</li><li>Robotic workstations &amp; cell design</li><li>Palletising systems</li><li>Bespoke manufacturing equipment</li><li>Mechanical integration &amp; machinery improvements</li></ul>
-          <div class="pic"><img src="assets/hero-front.jpg" alt="Automated assembly cell" loading="lazy"></div>
-        </article>
+      <div class="pin" data-a=".445" data-b=".54" data-side="l" data-pos="1.35,1.3,0.15">
+        <i class="pin-dot"></i><span class="pin-line"></span>
+        <div class="note"><div class="note-h"><b>Pick &amp; place head</b><i></i></div><p>Vacuum pick head on a rigid gantry post, moving parts between pallet and conveyor.</p></div>
       </div>
-      <div class="svc-stage" id="svcStage">
-        <figure class="on"><img src="assets/clamp.jpg" alt=""></figure>
-        <figure><img src="assets/cradle.jpg" alt=""></figure>
-        <figure><img src="assets/hero-front.jpg" alt="" style="object-position:55% 50%"></figure>
-        <div class="cap" id="svcCap">Mechanical design</div>
+      <div class="pin" data-a=".555" data-b=".65" data-side="r" data-pos="1.9,0.87,0.85">
+        <i class="pin-dot"></i><span class="pin-line"></span>
+        <div class="note"><div class="note-h"><b>Dual-level conveyors</b><i></i></div><p>Two pallet lines on aluminium profile, with orange stop and transfer brackets.</p></div>
+      </div>
+      <div class="pin" data-a=".74" data-b=".83" data-side="l" data-pos="-2.5,0.95,0.7">
+        <i class="pin-dot"></i><span class="pin-line"></span>
+        <div class="note"><div class="note-h"><b>Modular profile frame</b><i></i></div><p>Aluminium extrusion end stations with levelling feet — reconfigurable as the line grows.</p></div>
+      </div>
+      <div class="pin" data-a=".845" data-b=".935" data-side="r" data-pos="-0.91,1.14,0.99">
+        <i class="pin-dot"></i><span class="pin-line"></span>
+        <div class="note"><div class="note-h"><b>Control enclosure</b><i></i></div><p>Guarded cabinet on a welded steel frame with castors — easy to position, easy to service.</p></div>
       </div>
     </div>
-    <div class="cnc">
-      <img src="assets/gearbox.jpg" alt="Machined gearbox housing and cover" loading="lazy">
-      <div><small>Also available</small><h3>CNC machining &amp; component manufacturing</h3><p>Precision components made to your drawings, alongside our design and build work.</p></div>
-      <a href="#contact" class="ulink">Ask about CNC</a>
+
+    <!-- HUD -->
+    <div class="hud hud-tl label" aria-hidden="true"><span>South Wales, UK</span><span id="clock">--:-- GMT</span></div>
+    <div class="hud hud-tr label" aria-hidden="true"><span id="azread">AZ 000°</span><span>Assembly Rev 2.4</span></div>
+
+    <div class="ch ch-hero" data-a="0" data-b=".105">
+      <p class="lead">Mechanical design, industrial 3D printing and bespoke automation — engineered in South Wales for manufacturers across the UK.</p>
+      <div class="cta-row">
+        <a href="#contact" class="tlink" data-tab="quote">Get quote <i class="arr">↗</i></a>
+        <a href="#view" class="tlink">Explore the 360° view <i class="arr">↓</i></a>
+      </div>
+    </div>
+    <div class="hero-slogan label ch" data-a="0" data-b=".1" aria-hidden="true"><span>Design</span><span>Manufacture</span><span>Automate</span></div>
+
+    <div class="ch ch-about" data-a=".12" data-b=".295">
+      <p class="label ch-eyebrow">About</p>
+      <p class="about-text" id="aboutText">Boparai Engineering Ltd designs and builds the machines and components behind modern manufacturing. From the first 3D CAD model to a complete, integrated automation cell, we turn production problems into dependable engineered solutions.</p>
+      <ul class="about-list">
+        <li><em>01</em> Mechanical design &amp; engineering</li>
+        <li><em>02</em> Industrial 3D printing &amp; rapid prototyping</li>
+        <li><em>03</em> Industrial automation &amp; bespoke machine building</li>
+      </ul>
+      <p class="label about-sign">Built to solve | Engineered to perform</p>
+    </div>
+
+    <div class="ch ch-view" data-a=".305" data-b=".95">
+      <p class="label ch-eyebrow">360° view — Complete assembly</p>
+      <h2 class="display view-title">One machine.<br>Every angle.</h2>
+    </div>
+
+    <div class="ch ch-end" data-a=".955" data-b="1.02">
+      <p class="label">Next</p>
+      <a href="#services" class="tlink big">What we do <i class="arr">↓</i></a>
+    </div>
+
+    <div class="hud hud-bl label" id="keep"><span class="keep-line"></span><span>Keep scrolling</span></div>
+    <div class="mini" aria-hidden="true">
+      <div class="mini-row label"><b id="miniIdx">01</b><span id="miniLabel">Intro</span></div>
+      <div class="mini-bar"><i id="miniBar"></i></div>
     </div>
   </div>
 </section>
 
-<section class="work" id="work">
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="svc-stage" id="svcStage">
+    <div class="rail rail-l" id="railL" aria-hidden="true"></div>
+    <div class="rail rail-r" id="railR" aria-hidden="true"></div>
+
+    <div class="svc-center">
+      <p class="label svc-count"><b id="svcCur">01</b> / 04 — What we do</p>
+      <div class="svc-panels" id="svcPanels">
+        <article class="svc is-on" data-i="0">
+          <h2 class="display">Mechanical Design &amp; Engineering</h2>
+          <p class="svc-desc">From concept sketch to manufacturing-ready drawings — complete mechanical assemblies and bespoke machine and equipment design, engineered to be made.</p>
+          <ul class="tags"><li>3D CAD design</li><li>Complete mechanical assemblies</li><li>Bespoke machine &amp; equipment design</li><li>Manufacturing drawings</li><li>Design for manufacture</li><li>Reverse engineering</li><li>Jigs, fixtures &amp; tooling</li></ul>
+          <a href="#contact" class="tlink" data-tab="quote">Get quote <i class="arr">↗</i></a>
+        </article>
+        <article class="svc" data-i="1">
+          <h2 class="display">Industrial 3D Printing &amp; Rapid Prototyping</h2>
+          <p class="svc-desc">Functional prototypes and production-grade printed parts, fast. Test the design in your hands before committing to tooling.</p>
+          <ul class="tags"><li>Functional prototypes</li><li>Custom engineering components</li><li>Small-batch printed parts</li><li>Jigs &amp; fixtures</li><li>Product development</li><li>Design-to-print solutions</li></ul>
+          <a href="#contact" class="tlink" data-tab="quote">Get quote <i class="arr">↗</i></a>
+        </article>
+        <article class="svc" data-i="2">
+          <h2 class="display">Industrial Automation &amp; Bespoke Machine Building</h2>
+          <p class="svc-desc">Automated assembly, machine tending and material handling — built around your process and mechanically integrated into your existing production.</p>
+          <ul class="tags"><li>Automated assembly &amp; machine tending</li><li>Material handling</li><li>Robotic workstations &amp; cell design</li><li>Palletising systems</li><li>Bespoke manufacturing equipment</li><li>Mechanical integration &amp; machinery improvements</li></ul>
+          <a href="#contact" class="tlink" data-tab="quote">Get quote <i class="arr">↗</i></a>
+        </article>
+        <article class="svc svc-minor" data-i="3">
+          <h2 class="display">CNC Machining &amp; Component Manufacturing</h2>
+          <p class="svc-desc">Also available: CNC machining and component manufacturing, to support the design, prototyping and machine-building work above.</p>
+          <a href="#contact" class="tlink" data-tab="quote">Ask about machining <i class="arr">↗</i></a>
+        </article>
+      </div>
+    </div>
+
+    <nav class="svc-tabs" id="svcTabs" aria-label="Services">
+      <button data-i="0" class="is-on"><em>BE_01</em> Design</button>
+      <button data-i="1"><em>BE_02</em> 3D printing</button>
+      <button data-i="2"><em>BE_03</em> Automation</button>
+      <button data-i="3"><em>BE_04</em> CNC</button>
+    </nav>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-in" id="marquee">
+    <span>Design</span><i></i><span>Manufacture</span><i></i><span>Automate</span><i></i>
+    <span>Design</span><i></i><span>Manufacture</span><i></i><span>Automate</span><i></i>
+    <span>Design</span><i></i><span>Manufacture</span><i></i><span>Automate</span><i></i>
+    <span>Design</span><i></i><span>Manufacture</span><i></i><span>Automate</span><i></i>
+  </div>
+</div>
+
+<!-- ============ WORK (horizontal) ============ -->
+<section id="work" class="work">
   <div class="work-pin" id="workPin">
-    <div class="wrap" style="width:100%">
-      <div class="sec-head"><div><div class="eyebrow" style="color:#ffffff99;margin-bottom:18px">Selected parts</div><h2>Made to <em style="color:#ff6b6b;font-style:normal">fit.</em></h2></div><p>Housings, brackets, clamps and covers. Scroll sideways through some of our components.</p></div>
-    </div>
     <div class="work-track" id="workTrack">
-      <figure><div><img src="assets/gearbox.jpg" alt="Gearbox housing and cover" loading="lazy"></div><figcaption>Gearbox housing &amp; cover<span>01</span></figcaption></figure>
-      <figure><div><img src="assets/vacuum.jpg" alt="Vacuum pick head housing" loading="lazy"></div><figcaption>Vacuum pick head housing<span>02</span></figcaption></figure>
-      <figure><div><img src="assets/cradle.jpg" alt="Cradle with brass inserts" loading="lazy"></div><figcaption>Cradle with brass inserts<span>03</span></figcaption></figure>
-      <figure><div><img src="assets/bayonet.jpg" alt="Bayonet slot flange and coupling" loading="lazy"></div><figcaption>Bayonet-slot flange &amp; coupling<span>04</span></figcaption></figure>
-      <figure><div><img src="assets/clamp.jpg" alt="Adjustable clamp assembly" loading="lazy"></div><figcaption>Adjustable clamp assembly<span>05</span></figcaption></figure>
-      <figure><div><img src="assets/hero-front.jpg" alt="Automated assembly cell" loading="lazy" style="object-position:55% 50%"></div><figcaption>Automated assembly cell<span>06</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="proc" id="process">
-  <div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow" style="margin-bottom:20px">How we work</div><h2>Brief to <em>built.</em></h2></div><p>A simple, clear route from your problem to a working solution.</p></div>
-    <div class="proc-grid">
-      <div class="steps">
-        <div class="step"><b>1</b><h3>Understand</h3><p>We listen, ask plenty of questions and agree what the job needs to achieve.</p></div>
-        <div class="step"><b>2</b><h3>Design</h3><p>3D CAD models and drawings you can review before anything is made.</p></div>
-        <div class="step"><b>3</b><h3>Make</h3><p>Prototypes, printed parts, machined components and machine builds.</p></div>
-        <div class="step"><b>4</b><h3>Deliver</h3><p>Integration, handover and support so it keeps performing.</p></div>
+      <div class="w-intro">
+        <p class="label">Work</p>
+        <h2 class="display">Parts, prototypes<br>&amp; machines.</h2>
+        <p class="w-sub">A selection of printed components, assemblies and automation concepts. Scroll sideways through the bench.</p>
+        <p class="label w-hint"><span class="keep-line"></span> Keep scrolling</p>
       </div>
-      <div class="proc-pic"><img src="assets/hero-front.jpg" alt="Front view of the assembly cell" loading="lazy" style="object-position:55% 50%"></div>
+
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/assembly-render.webp" alt="CAD render of a complete automated assembly line with conveyors, gantry and control enclosure" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">01 / 08</span><h3>Complete assembly, Rev 2.4</h3><p>Dual-level conveyor line with control enclosure, HMI and pick-and-place gantry.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-vacuum-pick-head.webp" alt="Orange printed vacuum pick head housing with O-ring seal and internal ribbing" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">02 / 08</span><h3>Vacuum pick head</h3><p>Ribbed manifold housing with sealing groove, mounting ears and mating cover plate.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-gearbox-housing.webp" alt="Green gearbox housing and cover plate with bearing seats and bolt pattern" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">03 / 08</span><h3>Gearbox housing</h3><p>Bearing seats, a continuous bolt flange and a matching cover plate.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/hero-render.webp" alt="Rendered conveyor automation system with enclosure, HMI and pick head" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">04 / 08</span><h3>Conveyor automation cell</h3><p>Concept visual: enclosure, operator HMI and pick head spanning two conveyor levels.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-bayonet-slot.webp" alt="Green flange with open bayonet slots beside a grey sleeve with locking pins" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">05 / 08</span><h3>Bayonet-slot coupling</h3><p>Open-slot flange and pinned sleeve for quick-release connection.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-cradle-inserts.webp" alt="Charcoal printed cradle with four brass threaded inserts and slotted mounting feet" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">06 / 08</span><h3>Cradle with brass inserts</h3><p>Printed support cradle with four threaded brass inserts and slotted feet.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-clamp-assembly.webp" alt="Blue printed clamp base with stainless thumb screw and black pad" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">07 / 08</span><h3>Clamp assembly</h3><p>Printed base and thumb-screw knob combined with stainless hardware.</p></div>
+      </article>
+      <article class="w-card" data-cursor="View">
+        <figure><img src="assets/part-timing-screw.webp" alt="Blue helical conveyor timing screw resting on two grey V-blocks" loading="lazy" decoding="async"></figure>
+        <div class="w-meta"><span class="label">08 / 08</span><h3>Conveyor timing screw</h3><p>Helical metering screw for spacing parts along a line.</p></div>
+      </article>
+
+      <div class="w-outro">
+        <p class="label">Your part next</p>
+        <h2 class="display">Have a part or<br>process in mind?</h2>
+        <a href="#contact" class="btn btn-lg" data-tab="quote"><span>Get quote</span></a>
+      </div>
     </div>
+    <div class="work-progress" aria-hidden="true"><i id="workBar"></i></div>
   </div>
 </section>
 
-<section class="slogan" aria-label="Slogan">
-  <div class="slogan-track" id="sl">
-    <span>Built to solve</span><b>|</b><span>Engineered to perform</span><b>|</b>
-    <span>Built to solve</span><b>|</b><span>Engineered to perform</span><b>|</b>
-    <span>Built to solve</span><b>|</b><span>Engineered to perform</span><b>|</b>
-    <span>Built to solve</span><b>|</b><span>Engineered to perform</span><b>|</b>
+<!-- ============ PROCESS ============ -->
+<section id="process" class="process">
+  <div class="proc-grid">
+    <div class="proc-head">
+      <p class="label">Process</p>
+      <h2 class="display">From brief<br>to build.</h2>
+      <p class="proc-sub">A straightforward path from your first conversation to a machine or component that performs.</p>
+      <figure class="ph ph-proc"><img src="assets/assembly-render.webp" alt="Boparai automated assembly cell (placeholder image)" loading="lazy" width="1600" height="1000"><figcaption class="label"><span>BE_A01</span><span>Placeholder image</span></figcaption></figure>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step"><em>01</em><div><h3>Brief</h3><p>We start with what you need the machine, part or process to do — your product, volumes, space and constraints.</p></div></li>
+      <li class="step"><em>02</em><div><h3>Design</h3><p>3D CAD and complete assemblies, with design for manufacture built in from the first sketch. Drawings follow.</p></div></li>
+      <li class="step"><em>03</em><div><h3>Prototype</h3><p>Functional 3D-printed prototypes, jigs and fixtures to prove fit and function before committing to a build.</p></div></li>
+      <li class="step"><em>04</em><div><h3>Build &amp; integrate</h3><p>Bespoke machine building, automation and mechanical integration into your existing line, with secondary CNC machining where needed.</p></div></li>
+      <li class="step"><em>05</em><div><h3>Perform</h3><p>Built to solve, engineered to perform — and improved over time through machinery upgrades and tooling.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap contact-grid">
-    <div>
-      <div class="eyebrow" style="margin-bottom:24px">Request a quote</div>
-      <h2>Let's solve<br>your <em>next one.</em></h2>
+<!-- ============ CONTACT ============ -->
+<section class="band" aria-label="Gallery (placeholder images)">
+  <figure class="ph"><img src="assets/part-cradle-inserts.webp" alt="" loading="lazy" width="1200" height="1200"><figcaption class="label"><span>BE_P02</span><span>Placeholder</span></figcaption></figure>
+  <figure class="ph"><img src="assets/part-vacuum-pick-head.webp" alt="" loading="lazy" width="1200" height="1200"><figcaption class="label"><span>BE_P04</span><span>Placeholder</span></figcaption></figure>
+  <figure class="ph"><img src="assets/part-clamp-assembly.webp" alt="" loading="lazy" width="1200" height="1200"><figcaption class="label"><span>BE_P06</span><span>Placeholder</span></figcaption></figure>
+  <figure class="ph"><img src="assets/part-bayonet-slot.webp" alt="" loading="lazy" width="1200" height="1200"><figcaption class="label"><span>BE_P05</span><span>Placeholder</span></figcaption></figure>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-grid">
+    <div class="contact-l">
+      <p class="label">Contact</p>
+      <h2 class="display">Tell us what<br>you need<br>to build.</h2>
+      <p class="contact-sub">Request a demo or ask for a quote — we’ll come back to you by email.</p>
       <a class="mail" href="mailto:Enquiries@BoparaiEngineering.co.uk">Enquiries@BoparaiEngineering.co.uk</a>
-      <p class="loc">South Wales, United Kingdom<br>Serving customers across the UK</p>
+      <figure class="ph ph-contact"><img src="assets/hero-render.webp" alt="Automated assembly line (placeholder image)" loading="lazy" width="1600" height="1000"><figcaption class="label"><span>BE_A02</span><span>Placeholder image</span></figcaption></figure>
+      <p class="label contact-loc">South Wales, United Kingdom<br>Serving customers across the UK</p>
     </div>
-    <form id="form" novalidate>
-      <div class="f"><input id="fn" name="name" placeholder=" " required autocomplete="name"><label for="fn">Your name</label></div>
-      <div class="f"><input id="fe" name="email" type="email" placeholder=" " required autocomplete="email"><label for="fe">Email address</label></div>
-      <div class="f sel"><select id="fs" name="service"><option>Mechanical design &amp; engineering</option><option>3D printing &amp; rapid prototyping</option><option>Automation &amp; bespoke machine building</option><option>CNC machining</option><option>Not sure yet</option></select><label for="fs">Service</label></div>
-      <div class="f"><textarea id="fm" name="msg" placeholder=" " required></textarea><label for="fm">Tell us about the project</label></div>
-      <button class="btn red" type="submit">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
-      <div class="ok" id="ok" role="status">Thanks. Your email app should now open with your enquiry ready to send.</div>
+    <form class="form" id="form" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="is-on" data-tab="demo" aria-selected="true">Request a demo</button>
+        <button type="button" role="tab" data-tab="quote" aria-selected="false">Get a quote</button>
+        <i class="tab-ind"></i>
+      </div>
+      <div class="f-row">
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+      </div>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>What do you need?</span>
+        <select name="service">
+          <option>Mechanical design &amp; engineering</option>
+          <option>Industrial 3D printing &amp; rapid prototyping</option>
+          <option>Industrial automation &amp; bespoke machine building</option>
+          <option>CNC machining &amp; component manufacturing</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="field"><span>Project details</span><textarea name="message" rows="4" required></textarea></label>
+      <div class="f-foot">
+        <button class="btn btn-lg" type="submit"><span id="submitLabel">Request a demo</span></button>
+        <p class="f-note">Opens your email app with your message ready to send. See our <a href="#privacy" data-open="privacy">privacy notice</a>.</p>
+      </div>
+      <p class="f-msg" id="fMsg" role="status"></p>
     </form>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div><img src="assets/logo-white.png" alt="Boparai Engineering"><p>DESIGN – MANUFACTURE – AUTOMATE</p></div>
-      <div class="foot-nav">
-        <div><small>Explore</small><a href="#about">About</a><a href="#view">360° view</a><a href="#services">Services</a><a href="#work">Work</a></div>
-        <div><small>Contact</small><a href="mailto:Enquiries@BoparaiEngineering.co.uk">Enquiries@BoparaiEngineering.co.uk</a><span style="color:#fff9">South Wales, UK</span></div>
-        <div><small>Legal</small><button id="openPriv">Privacy notice</button><button id="openCk">Cookie settings</button></div>
-      </div>
-    </div>
-    <div class="foot-bot">
-      <span>© <span id="yr">2026</span> Boparai Engineering Ltd. Registered in England and Wales, company no. 15685632. VAT no. GB 486 6395 33.<br>Registered office: 10 Alexandra Road, Pontycymer, Bridgend, Wales, CF32 8HB.</span>
-      <span>Crafted by <a href="https://www.instagram.com/buildwithakashhans/" target="_blank" rel="noopener">Vainqueur Agency</a></span>
-    </div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-top">
+    <img src="assets/logo.png" alt="Boparai Engineering" width="220" height="67" loading="lazy">
+    <p class="foot-slogan display">Design<br>Manufacture<br>Automate</p>
+    <nav class="foot-links label" aria-label="Footer">
+      <a href="#about">About</a><a href="#view">360° view</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="foot-mid label"><span>Built to solve | Engineered to perform</span><span><a href="mailto:Enquiries@BoparaiEngineering.co.uk">Enquiries@BoparaiEngineering.co.uk</a></span></div>
+  <div class="foot-legal">
+    <p>© <span id="yr">2026</span> Boparai Engineering Ltd. Registered in England and Wales, company no. 15685632. VAT no. GB 486 6395 33. Registered office: 10 Alexandra Road, Pontycymer, Bridgend, Wales, CF32 8HB.</p>
+    <p><a href="#privacy" data-open="privacy">Privacy notice</a> · <a href="#cookies" data-open="cookies">Cookie settings</a></p>
   </div>
 </footer>
 
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookie preferences">
-  <h4>Cookies, kept simple.</h4>
-  <p>We use only essential cookies to run this site. With your consent we may add analytics to improve it. <a href="#" id="ckPriv">Privacy notice</a></p>
-  <div><button class="btn" id="ckAcc">Accept all</button><button class="btn line" id="ckRej">Essential only</button></div>
+<!-- COOKIE BANNER -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie settings" hidden>
+  <p class="label">Cookies</p>
+  <p>This site uses a single essential storage item to remember your choice. Optional analytics stay off unless you allow them.</p>
+  <div class="cookie-btns">
+    <button class="btn" data-consent="all"><span>Accept all</span></button>
+    <button class="btn btn-ghost" data-consent="essential"><span>Essential only</span></button>
+  </div>
+  <a href="#privacy" class="tlink" data-open="privacy">Privacy notice</a>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Privacy notice">
-  <div class="modal-box">
-    <button class="x" id="mx" aria-label="Close">×</button>
-    <h2>Privacy notice</h2>
-    <p>Boparai Engineering Ltd ("we") is the data controller for personal information collected through this website. Draft for client review.</p>
-    <h4>What we collect</h4>
-    <ul><li>Details you send through the enquiry form or by email: name, email address and your message.</li><li>Basic technical data and, only if you consent, analytics cookies.</li></ul>
-    <h4>How we use it</h4>
-    <p>To reply to your enquiry, prepare quotes and run our business. We do not sell your data.</p>
-    <h4>Legal basis and retention</h4>
-    <p>Legitimate interests and steps taken at your request before a contract. Enquiries are kept only as long as needed for that purpose and our legal obligations.</p>
-    <h4>Your rights</h4>
-    <p>Under UK GDPR you may ask to access, correct or delete your data, or object to its use. Contact Enquiries@BoparaiEngineering.co.uk. You may also complain to the Information Commissioner's Office (ico.org.uk).</p>
-    <h4>Cookies</h4>
-    <p>Essential cookies keep the site working. Analytics or marketing cookies are off unless you choose "Accept all". Change your mind any time using Cookie settings in the footer.</p>
-    <h4>Company details</h4>
-    <p>Boparai Engineering Ltd, company no. 15685632, registered in England and Wales. Registered office: 10 Alexandra Road, Pontycymer, Bridgend, Wales, CF32 8HB.</p>
+<!-- PRIVACY MODAL -->
+<div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
+  <div class="modal-in" data-lenis-prevent>
+    <button class="modal-x" data-close aria-label="Close">Close ✕</button>
+    <p class="label">Legal</p>
+    <h2 class="display" id="privTitle">Privacy notice</h2>
+    <h3>Who we are</h3>
+    <p>Boparai Engineering Ltd (company no. 15685632, registered in England and Wales) is the controller of personal data collected through this website. Registered office: 10 Alexandra Road, Pontycymer, Bridgend, Wales, CF32 8HB. Contact: Enquiries@BoparaiEngineering.co.uk.</p>
+    <h3>What we collect and why</h3>
+    <p>If you contact us by email or through the contact form we receive the details you choose to give us — typically your name, company, email address and project information. We use them only to respond to your enquiry, prepare quotes and, if you become a customer, to deliver and administer our services.</p>
+    <h3>Lawful basis and retention</h3>
+    <p>We rely on legitimate interests and on taking steps at your request before entering a contract. We keep enquiry details for as long as needed to deal with your request and meet legal and accounting obligations, and no longer than necessary.</p>
+    <h3>Sharing</h3>
+    <p>We do not sell personal data. We may share it with providers who help us run our business (for example email hosting) under appropriate safeguards.</p>
+    <h3>Cookies and similar technologies</h3>
+    <p>This website stores one essential item in your browser to remember your cookie choice. We do not set advertising cookies. Optional analytics, if introduced, will stay off unless you opt in, and you can change your choice at any time using “Cookie settings”.</p>
+    <h3>Your rights</h3>
+    <p>You can ask to access, correct or delete your personal data, restrict or object to its use, or request a copy. You may also complain to the Information Commissioner’s Office at ico.org.uk. To exercise your rights, email us at the address above.</p>
+    <p class="modal-note">This notice is a working draft for the client to review before launch.</p>
   </div>
 </div>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script>
-(function(){
-'use strict';
-var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var G=window.gsap&&window.ScrollTrigger, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var mobile=function(){return innerWidth<=960};
-$('#yr').textContent=new Date().getFullYear();
-
-/* ---------- 360 frames ---------- */
-var N=8,FW=1500,FH=700,frames=[],loaded=0;
-var labels=['Front view','45°','Right view','135°','Back view','225°','Left view','315°'];
-function done(){loaded++;var p=Math.round(loaded/N*100);$('#lp').textContent='Loading '+p+'%';if(loaded===N)ready()}
-for(var i=0;i<N;i++){(function(i){var im=new Image();im.onload=im.onerror=done;im.src='assets/v'+i+'.webp';frames[i]=im})(i)}
-var started=false;
-function ready(){if(started)return;started=true;setTimeout(function(){$('#loader').classList.add('done');intro();},300)}
-setTimeout(ready,6000);
-
-/* canvas */
-var cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage'),cw=0,ch=0,dpr=1;
-function size(){dpr=Math.min(devicePixelRatio||1,2);var r=stage.getBoundingClientRect();cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);draw(cur)}
-function smooth(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
-var cur=0,target=0,lastKey='';
-function draw(p){
-  var i=Math.floor(p)%N, j=(i+1)%N, f=p-Math.floor(p), t=smooth(.4,.6,f);
-  var sc=Math.min(cw/FW,ch/FH)*1.02, w=FW*sc*dpr, h=FH*sc*dpr, x=(cv.width-w)/2, y=cv.height-h-ch*0.02*dpr;
-  ctx.clearRect(0,0,cv.width,cv.height);
-  var zoom=1+Math.sin(f*Math.PI)*.012;
-  ctx.save();ctx.translate(cv.width/2,cv.height);ctx.scale(zoom,zoom);ctx.translate(-cv.width/2,-cv.height);
-  if(frames[i].complete&&frames[i].naturalWidth){ctx.globalAlpha=1-t;ctx.drawImage(frames[i],x,y,w,h)}
-  if(t>0&&frames[j].complete&&frames[j].naturalWidth){ctx.globalAlpha=t;ctx.drawImage(frames[j],x,y,w,h)}
-  ctx.restore();ctx.globalAlpha=1;
-  var a=((p%N)+N)%N*45;
-  var deg=Math.round(a)%360;
-  var k=deg+'';if(k!==lastKey){lastKey=k;$('#degN').textContent=('00'+deg).slice(-3)+'°'}
-  var idx=Math.round(p)%N;$('#vlab').textContent=labels[idx];
-  $$('#ticks i').forEach(function(el,n){el.classList.toggle('on',n===idx)});
-  var c=Math.abs(Math.cos(a*Math.PI/180));$('#floor').style.width=(46+30*c)+'%';
-  $('#ringP').style.strokeDashoffset=182.2*(1-Math.min(1,p/N));
-}
-window.addEventListener('resize',size);size();
-
-/* ---------- intro / lenis / gsap ---------- */
-var lenis=null;
-function intro(){
-  if(!G||reduce){$$('.ln>span').forEach(function(e){e.style.transform='none'});return}
-  gsap.from('.ln>span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.14});
-  gsap.from('#sub,#cta,.hero .eyebrow',{y:24,opacity:0,duration:1,ease:'expo.out',stagger:.1,delay:.5});
-  gsap.from('#heroMedia',{y:90,opacity:0,duration:1.4,ease:'expo.out',delay:.5});
-  setTimeout(function(){ScrollTrigger.refresh()},1200);
-}
-if(G){
-  gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis&&!reduce){
-    lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});
-    lenis.on('scroll',ScrollTrigger.update);
-    gsap.ticker.add(function(t){lenis.raf(t*1000)});
-    gsap.ticker.lagSmoothing(0);
-  }
-  ScrollTrigger.config({ignoreMobileResize:true});
-
-  /* hero media */
-  if(!reduce){
-    var hm=$('#heroMedia'),pad=parseFloat(getComputedStyle(hm).marginLeft)||20;
-    gsap.fromTo(hm,{marginLeft:pad,marginRight:pad,borderRadius:28},{marginLeft:0,marginRight:0,borderRadius:0,ease:'none',scrollTrigger:{trigger:hm,start:'top 85%',end:'top 10%',scrub:true},immediateRender:false});
-    gsap.fromTo('#heroMedia img',{yPercent:-6,scale:1.18},{yPercent:6,scale:1,ease:'none',scrollTrigger:{trigger:'#heroMedia',start:'top bottom',end:'bottom top',scrub:true}});
-  }
-
-  /* about words */
-  var big=$('#big'),txt=big.textContent.trim().split(/\s+/);big.innerHTML=txt.map(function(w){return '<span class="w">'+w+'</span> '}).join('');
-  var ws=$$('.w',big);
-  gsap.to(ws,{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:big,start:'top 82%',end:'bottom 45%',scrub:true}});
-
-  /* 360 pin */
-  var pinLen=function(){return innerHeight*(mobile()?4:5.5)};
-  ScrollTrigger.create({trigger:'#view',start:'top top',end:function(){return '+='+pinLen()},pin:'#viewPin',pinSpacing:true,anticipatePin:1,scrub:false,
-    onUpdate:function(s){target=s.progress*N*0.999}});
-  gsap.ticker.add(function(){var d=target-cur;if(Math.abs(d)>.0004){cur+=d*.11;draw(cur)}});
-
-  /* services sticky */
-  var cards=$$('#svcList .card'),figs=$$('#svcStage figure'),cap=$('#svcCap'),capT=['Mechanical design','3D printing & prototyping','Automation & machine building'];
-  cards.forEach(function(c,i){ScrollTrigger.create({trigger:c,start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive){cards.forEach(function(x,n){x.classList.toggle('on',n===i)});figs.forEach(function(x,n){x.classList.toggle('on',n===i)});cap.textContent=capT[i]}}})});
-
-  /* horizontal work */
-  ScrollTrigger.matchMedia({
-    '(min-width: 961px)':function(){
-      var tr=$('#workTrack');
-      var dist=function(){return tr.scrollWidth-innerWidth+0};
-      gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#workPin',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
-    }
-  });
-
-  /* reveals */
-  gsap.utils.toArray('.sec-head,.step,.cnc,.contact-grid>*,.foot-top').forEach(function(el){
-    gsap.from(el,{y:50,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}});
-  });
-  gsap.utils.toArray('.proc-pic img,.cnc img').forEach(function(el){gsap.fromTo(el,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}})});
-
-  /* nav hide on scroll down */
-  var nav=$('#nav'),lastY=0;
-  ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){var y=s.scroll();nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>lastY&&y>500&&!menuOn);lastY=y}});
-}else{
-  /* no gsap: static fallback */
-  var obs=function(){$$('.about .big').forEach(function(b){b.style.opacity=1})};obs();
-  addEventListener('scroll',function(){$('#nav').classList.toggle('solid',scrollY>40);target=Math.min(1,scrollY/ (document.body.scrollHeight||1))*N*.999;cur=target;draw(cur)},{passive:true});
-  // show service images inline already
-}
-
-/* anchor links with lenis */
-var menuOn=false;
-$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h.length<2)return;var t=$(h);if(!t)return;e.preventDefault();if(menuOn)toggleMenu();
-  var off=h==='#view'?0:0;
-  if(lenis)lenis.scrollTo(t,{offset:off,duration:1.6});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})})});
-
-/* menu */
-var burger=$('#burger'),menu=$('#menu');
-function toggleMenu(){menuOn=!menuOn;burger.classList.toggle('on',menuOn);menu.classList.toggle('on',menuOn);if(lenis){menuOn?lenis.stop():lenis.start()}document.body.style.overflow=menuOn?'hidden':''}
-burger.addEventListener('click',toggleMenu);
-
-/* cursor */
-var dot=$('#dot');
-if(matchMedia('(hover:hover) and (min-width:901px)').matches){
-  var mx=0,my=0,dx=0,dy=0;
-  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.opacity=1});
-  (function loop(){dx+=(mx-dx)*.2;dy+=(my-dy)*.2;dot.style.transform='translate('+dx+'px,'+dy+'px)';requestAnimationFrame(loop)})();
-  $$('a,button,.card,.work figure,.stage').forEach(function(e){e.addEventListener('mouseenter',function(){dot.classList.add('big')});e.addEventListener('mouseleave',function(){dot.classList.remove('big')})});
-}
-
-/* form */
-$('#form').addEventListener('submit',function(e){e.preventDefault();var n=$('#fn').value.trim(),m=$('#fe').value.trim(),t=$('#fm').value.trim();
-  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){[$('#fn'),$('#fe'),$('#fm')].forEach(function(i){i.style.outlineColor=i.value.trim()?'transparent':'#bb2e2e'});return}
-  var body='Name: '+n+'\nEmail: '+m+'\nService: '+$('#fs').value+'\n\n'+t;
-  location.href='mailto:Enquiries@BoparaiEngineering.co.uk?subject='+encodeURIComponent('Website enquiry: '+$('#fs').value)+'&body='+encodeURIComponent(body);
-  $('#ok').style.display='block'});
-
-/* cookie + modal */
-var ck=$('#cookie'),modal=$('#modal');
-function store(v){try{localStorage.setItem('be-ck',v)}catch(e){}}
-function get(){try{return localStorage.getItem('be-ck')}catch(e){return null}}
-if(!get())setTimeout(function(){ck.classList.add('show')},2800);
-$('#ckAcc').onclick=function(){store('all');ck.classList.remove('show')};
-$('#ckRej').onclick=function(){store('essential');ck.classList.remove('show')};
-$('#openCk').onclick=function(){ck.classList.add('show')};
-function openM(e){if(e)e.preventDefault();modal.classList.add('on');if(lenis)lenis.stop()}
-function closeM(){modal.classList.remove('on');if(lenis)lenis.start()}
-$('#openPriv').onclick=openM;$('#ckPriv').onclick=openM;$('#mx').onclick=closeM;
-modal.addEventListener('click',function(e){if(e.target===modal)closeM()});
-addEventListener('keydown',function(e){if(e.key==='Escape'){closeM();if(menuOn)toggleMenu()}});
-})();
-</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<noscript><style>#preloader{display:none}body.is-loading{overflow:auto}</style></noscript>
 </body>
 </html>
